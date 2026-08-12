@@ -1,0 +1,71 @@
+<xml xmlns="https://developers.google.com/blockly/xml">
+  <variables>
+    <variable id="stake">stake</variable>
+    <variable id="lastStake">lastStake</variable>
+    <variable id="lossCount">lossCount</variable>
+  </variables>
+  <block type="trade" id="trade" x="38" y="38">
+    <field name="SYMBOL">frxXAUUSD</field>
+    <field name="TRADETYPE">CALL</field>
+    <field name="DURATION">1</field>
+    <field name="DURATIONTYPE">m</field>
+    <field name="AMOUNT">0.35</field>
+    <field name="CURRENCY">USD</field>
+    <statement name="TRADE_OPTIONS">
+      <block type="trade_option">
+        <field name="TYPE">on_purchase</field>
+        <statement name="SUBSTACK">
+          <block type="variables_set">
+            <field name="VAR">stake</field>
+            <value name="VALUE">
+              <block type="math_arithmetic">
+                <field name="OP">MULTIPLY</field>
+                <value name="A"><block type="variables_get"><field name="VAR">lastStake</field></block></value>
+                <value name="B"><block type="math_number"><field name="NUM">4</field></block></value>
+              </block>
+            </value>
+            <next>
+              <block type="variables_set">
+                <field name="VAR">lastStake</field>
+                <value name="VALUE"><block type="variables_get"><field name="VAR">stake</field></block></value>
+              </block>
+              <block type="variables_set">
+                <field name="VAR">lossCount</field>
+                <value name="VALUE"><block type="math_arithmetic"><field name="OP">ADD</field><value name="A"><block type="variables_get"><field name="VAR">lossCount</field></block></value><value name="B"><block type="math_number"><field name="NUM">1</field></block></value></block></value>
+              </block>
+            </next>
+          </block>
+        </statement>
+      </block>
+      <block type="trade_option">
+        <field name="TYPE">on_win</field>
+        <statement name="SUBSTACK">
+          <block type="variables_set">
+            <field name="VAR">lastStake</field>
+            <value name="VALUE"><block type="math_number"><field name="NUM">0.35</field></block></value>
+          </block>
+          <block type="variables_set">
+            <field name="VAR">lossCount</field>
+            <value name="VALUE"><block type="math_number"><field name="NUM">0</field></block></value>
+          </block>
+          <block type="notify">
+            <field name="TEXT">WIN! Profit taken. Reset to 0.35</field>
+          </block>
+        </statement>
+      </block>
+      <block type="trade_option">
+        <field name="TYPE">on_loss</field>
+      </block>
+    </statement>
+  </block>
+  <block type="variables_set" id="init" x="38" y="280">
+    <field name="VAR">lastStake</field>
+    <value name="VALUE"><block type="math_number"><field name="NUM">0.35</field></block></value>
+    <next>
+      <block type="variables_set">
+        <field name="VAR">lossCount</field>
+        <value name="VALUE"><block type="math_number"><field name="NUM">0</field></block></value>
+      </block>
+    </next>
+  </block>
+</xml>
